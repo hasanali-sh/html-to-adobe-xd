@@ -56,7 +56,7 @@ Adobe XD's built-in UXP engine cannot render modern CSS layouts (Flexbox, CSS Gr
 
 1. **Clone or download** this repository:
    ```bash
-   git clone https://github.com/<your-username>/html-to-xd.git
+   https://github.com/hasanali-sh/html-to-adobe-xd.git
    cd html-to-xd
    ```
 2. **Install the plugin into Adobe XD:**
@@ -82,7 +82,7 @@ Adobe XD's built-in UXP engine cannot render modern CSS layouts (Flexbox, CSS Gr
 ### Option B — CLI Setup (Windows & macOS)
 
 ```bash
-git clone https://github.com/<your-username>/html-to-xd.git
+https://github.com/hasanali-sh/html-to-adobe-xd.git
 cd html-to-xd
 npm install
 npm run install-plugin
