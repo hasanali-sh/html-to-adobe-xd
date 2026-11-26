@@ -1,0 +1,29 @@
+{
+  "name": "html-to-xd",
+  "version": "1.0.0",
+  "description": "Convert any HTML & CSS code into clean, native, editable Adobe XD designs via a local headless Chromium layout engine.",
+  "license": "MIT",
+  "keywords": [
+    "adobe-xd",
+    "adobe-xd-plugin",
+    "html-to-xd",
+    "html-to-design",
+    "css-to-xd",
+    "ui-design",
+    "uxp",
+    "puppeteer"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node engine/server.js",
+    "icons": "node scripts/make-icons.js",
+    "install-plugin": "node scripts/install-plugin.js",
+    "test": "node scripts/test-engine.js",
+    "test:builder": "node scripts/test-builder.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

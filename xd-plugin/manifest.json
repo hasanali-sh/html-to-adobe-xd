@@ -1,0 +1,22 @@
+{
+  "id": "h2xd9401",
+  "name": "HTML to XD",
+  "version": "1.0.0",
+  "description": "Convert HTML and CSS code into clean, editable Adobe XD designs.",
+  "summary": "Paste HTML/CSS to generate native editable XD layers.",
+  "host": {
+    "app": "XD",
+    "minVersion": "21.0"
+  },
+  "icons": [
+    { "width": 24, "height": 24, "path": "images/icon_24.png" },
+    { "width": 48, "height": 48, "path": "images/icon_48.png" }
+  ],
+  "uiEntryPoints": [
+    {
+      "type": "panel",
+      "label": "HTML to XD",
+      "panelId": "htmlToXdPanel"
+    }
+  ]
+}

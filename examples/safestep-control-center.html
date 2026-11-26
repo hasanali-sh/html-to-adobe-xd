@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=390, initial-scale=1.0" />
+  <title>SafeStep Control Center</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 390px;
+      min-height: 844px;
+      background: #7A7A7A;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      color: #0A0A0A;
+    }
+
+    .screen {
+      width: 390px;
+      min-height: 844px;
+      background: #7A7A7A;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Dimmed Camera Backdrop Top Bar */
+    .backdrop-header {
+      height: 74px;
+      padding: 14px 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .standby-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .standby-ring {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.8px solid #1F1F1F;
+    }
+
+    .standby-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0A0A0A;
+    }
+
+    .backdrop-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .backdrop-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #707070;
+      border: 1px solid #666666;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Bottom Sheet Modal */
+    .sheet {
+      flex: 1;
+      background: #FFFFFF;
+      border-radius: 24px 24px 0 0;
+      padding: 10px 16px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: #E4E4E7;
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .sheet-title {
+      font-size: 21px;
+      line-height: 26px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: #0A0A0A;
+    }
+
+    .sheet-subtitle {
+      font-size: 13px;
+      line-height: 18px;
+      color: #6B7280;
+      margin-top: 3px;
+    }
+
+    .close-btn {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .section {
+      margin-bottom: 18px;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: #71717A;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* Segmented Controls */
+    .segmented {
+      height: 48px;
+      padding: 4px;
+      border-radius: 14px;
+      background: #F4F4F5;
+      border: 1px solid #E4E4E7;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .seg-item {
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #52525B;
+    }
+
+    .seg-item-active {
+      background: #0A0A0A;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* Caregiver Web Portal Card */
+    .portal-card {
+      padding: 15px;
+      border-radius: 16px;
+      background: #F4F4F5;
+      border: 1px solid #E4E4E7;
+    }
+
+    .portal-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #71717A;
+    }
+
+    .status-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0A0A0A;
+    }
+
+    .outline-pill-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 999px;
+      background: #F4F4F5;
+      border: 1px solid #D4D4D8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0A0A0A;
+    }
+
+    .helper-text {
+      margin-top: 8px;
+      font-size: 12.5px;
+      line-height: 17px;
+      color: #6B7280;
+    }
+
+    /* Emergency Inputs */
+    .input-row {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 14px;
+      background: #F4F4F5;
+      border: 1px solid #E4E4E7;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .input-placeholder {
+      font-size: 14px;
+      color: #71717A;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .save-btn {
+      flex: 1;
+      height: 46px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid #D4D4D8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0A0A0A;
+    }
+
+    .gps-btn {
+      width: 96px;
+      height: 46px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid #D4D4D8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0A0A0A;
+    }
+
+    .gps-caption {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: #71717A;
+      letter-spacing: 0.2px;
+    }
+
+    /* Bottom Telemetry Row */
+    .telemetry-row {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #E4E4E7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .telemetry-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0A0A0A;
+    }
+
+    .telemetry-desc {
+      font-size: 12px;
+      color: #71717A;
+      margin-top: 2px;
+    }
+
+    .switch-track {
+      width: 50px;
+      height: 30px;
+      border-radius: 999px;
+      background: #E4E4E7;
+      border: 1px solid #D4D4D8;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .switch-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #71717A;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen" data-name="Control Center Screen">
+    <!-- Dimmed Backdrop Header -->
+    <header class="backdrop-header" data-name="Standby Backdrop">
+      <div class="standby-badge" data-name="Standby Status">
+        <div class="standby-ring"></div>
+        <span class="standby-text">Standby</span>
+      </div>
+      <div class="backdrop-actions" data-name="Backdrop Controls">
+        <div class="backdrop-circle-btn" data-name="Flash Off">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 3 L6 14 L12 14 L11 21 L18 10 L12 10 Z"></path>
+            <line x1="4" y1="4" x2="20" y2="20"></line>
+          </svg>
+        </div>
+        <div class="backdrop-circle-btn" data-name="Settings Icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+            <circle cx="9" cy="7" r="2" fill="#18181B" stroke="none"></circle>
+            <circle cx="15" cy="12" r="2" fill="#18181B" stroke="none"></circle>
+            <circle cx="10" cy="17" r="2" fill="#18181B" stroke="none"></circle>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bottom Sheet -->
+    <main class="sheet" data-name="Control Center Sheet">
+      <div class="sheet-handle" data-name="Grab Handle"></div>
+
+      <div class="sheet-header" data-name="Sheet Header">
+        <div>
+          <h1 class="sheet-title">Control Center</h1>
+          <p class="sheet-subtitle">Fall guard armed · 1.07G live</p>
+        </div>
+        <div class="close-btn" data-name="Close Button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3F3F46" stroke-width="2.2" stroke-linecap="round">
+            <line x1="5" y1="5" x2="19" y2="19"></line>
+            <line x1="19" y1="5" x2="5" y2="19"></line>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Appearance -->
+      <section class="section" data-name="Appearance Section">
+        <label class="section-label">APPEARANCE</label>
+        <div class="segmented" data-name="Theme Selector">
+          <div class="seg-item" data-name="System Option">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#52525B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="7"></circle>
+              <path d="M9.5 15 L12 8.5 L14.5 15"></path>
+              <line x1="10.3" y1="13" x2="13.7" y2="13"></line>
+            </svg>
+            <span>System</span>
+          </div>
+          <div class="seg-item seg-item-active" data-name="Light Option">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="3.5"></circle>
+              <line x1="12" y1="3" x2="12" y2="5.5"></line>
+              <line x1="12" y1="18.5" x2="12" y2="21"></line>
+              <line x1="3" y1="12" x2="5.5" y2="12"></line>
+              <line x1="18.5" y1="12" x2="21" y2="12"></line>
+              <line x1="5.6" y1="5.6" x2="7.4" y2="7.4"></line>
+              <line x1="16.6" y1="16.6" x2="18.4" y2="18.4"></line>
+              <line x1="18.4" y1="5.6" x2="16.6" y2="7.4"></line>
+              <line x1="7.4" y1="16.6" x2="5.6" y2="18.4"></line>
+            </svg>
+            <span>Light</span>
+          </div>
+          <div class="seg-item" data-name="Dark Option">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#52525B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 14.5 C18.6 15.2 17 15.5 15.3 15.2 C11.6 14.6 8.8 11.5 8.8 7.7 C8.8 6.2 9.2 4.8 10 3.6 C6.5 4.5 4 7.7 4 11.5 C4 16 7.7 19.7 12.2 19.7 C15.7 19.7 18.8 17.5 20 14.5 Z"></path>
+            </svg>
+            <span>Dark</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Caregiver Web Portal -->
+      <section class="section" data-name="Caregiver Portal Section">
+        <label class="section-label">CAREGIVER WEB PORTAL</label>
+        <div class="portal-card" data-name="Portal Card">
+          <div class="portal-status" data-name="Portal Status">
+            <div class="status-dot"></div>
+            <span class="status-label">Not paired (offline mode)</span>
+          </div>
+          <div class="outline-pill-btn" data-name="Pair With Website Button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 15 L6.5 15 C4.6 15 3 13.4 3 11.5 C3 9.6 4.6 8 6.5 8 L9 8"></path>
+              <path d="M15 8 L17.5 8 C19.4 8 21 9.6 21 11.5 C21 13.4 19.4 15 17.5 15 L15 15"></path>
+              <line x1="8" y1="11.5" x2="16" y2="11.5"></line>
+            </svg>
+            <span>Pair with Website</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fall Sensitivity -->
+      <section class="section" data-name="Fall Sensitivity Section">
+        <label class="section-label">FALL SENSITIVITY</label>
+        <div class="segmented" data-name="Sensitivity Selector">
+          <div class="seg-item" data-name="Low Option">Low</div>
+          <div class="seg-item seg-item-active" data-name="Normal Option">Normal</div>
+          <div class="seg-item" data-name="High Option">High</div>
+        </div>
+        <p class="helper-text">Balanced for daily walking and chest-mounted drops.</p>
+      </section>
+
+      <!-- Emergency SMS / Call Backup -->
+      <section class="section" data-name="Emergency Backup Section">
+        <label class="section-label">EMERGENCY SMS / CALL BACKUP</label>
+
+        <div class="input-row" data-name="Caregiver Name Input">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#52525B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="3.5"></circle>
+            <path d="M5 19.5 C5.8 16.2 8.5 14.5 12 14.5 C15.5 14.5 18.2 16.2 19 19.5"></path>
+          </svg>
+          <span class="input-placeholder">Caregiver Name</span>
+        </div>
+
+        <div class="input-row" data-name="Phone Number Input">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#52525B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 4 L9.5 4 L11 8.5 L8.8 10.2 C10 12.6 11.4 14 13.8 15.2 L15.5 13 L20 14.5 L20 18 C20 19.2 19 20 17.8 20 C10.8 19.6 4.4 13.2 4 6.2 C4 5 4.8 4 6 4 Z"></path>
+          </svg>
+          <span class="input-placeholder">Phone (+923001234567)</span>
+        </div>
+
+        <div class="action-row" data-name="Emergency Actions">
+          <div class="save-btn" data-name="Save Number Button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 4 L16 4 L20 8 L20 20 L4 20 L4 5 Z"></path>
+              <rect x="8" y="4" width="7" height="5" fill="none" stroke="#0A0A0A"></rect>
+              <rect x="8" y="13" width="8" height="7" fill="none" stroke="#0A0A0A"></rect>
+            </svg>
+            <span>Save Number</span>
+          </div>
+
+          <div class="gps-btn" data-name="GPS Button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <circle cx="12" cy="12" r="1.5" fill="#0A0A0A" stroke="none"></circle>
+              <line x1="12" y1="3" x2="12" y2="6"></line>
+              <line x1="12" y1="18" x2="12" y2="21"></line>
+              <line x1="3" y1="12" x2="6" y2="12"></line>
+              <line x1="18" y1="12" x2="21" y2="12"></line>
+            </svg>
+            <span>GPS</span>
+          </div>
+        </div>
+
+        <p class="gps-caption">GPS: GPS UNAVAILABLE</p>
+      </section>
+
+      <!-- Live Telemetry HUD Toggle -->
+      <div class="telemetry-row" data-name="Live Telemetry HUD">
+        <div>
+          <div class="telemetry-title">Live Telemetry HUD</div>
+          <div class="telemetry-desc">Show FPS, latency &amp; live IMU G-force on viewfinder</div>
+        </div>
+        <div class="switch-track" data-name="Toggle Off">
+          <div class="switch-thumb"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
