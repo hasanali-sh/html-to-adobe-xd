@@ -1,6 +1,6 @@
 # HTML to XD
 
-Convert any **HTML & CSS** code directly into **native, editable Adobe XD layers** — artboards, shapes, gradients, shadows, typography, form fields, images, and vector SVG icons — completely offline and without needing the Adobe Plugin Marketplace.
+Convert any **HTML & CSS** code directly into **native, editable Adobe XD layers** artboards, shapes, gradients, shadows, typography, form fields, images, and vector SVG icons completely offline and without needing the Adobe Plugin Marketplace.
 
 ---
 
